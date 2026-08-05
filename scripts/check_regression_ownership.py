@@ -18,6 +18,7 @@ PACKAGE_OWNER_OVERRIDES = {
 
 SCRIPT_OWNER_OVERRIDES = {
     "build_gstack_skill_target.py": ("tests/test_build_gstack_skill_target_script.py",),
+    "build_product_coach_skill_target.py": ("tests/test_build_product_coach_skill_target_script.py",),
     "deslop_check.py": ("tests/test_deslop_check_script.py",),
     "live_sdk_smoke.py": ("tests/test_live_sdk_smoke_script.py",),
     "optimize_mcp.py": ("tests/test_optimize_mcp_script.py",),

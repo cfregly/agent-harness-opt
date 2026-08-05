@@ -24,6 +24,10 @@ python -m claude_agent_harness_opt live-harness \
 The runner writes redacted stdout, stderr, combined logs, and normalized traces. It records
 environment variable names loaded from `.env`, but not secret values.
 
+Provider quota, billing, rate, and capacity limits are classified as `provider_blocked`, not as
+model or routing failures. After the first blocked case for a harness, later cases are recorded as
+blocked without launching more provider calls.
+
 ## Live Result
 
 Latest coherent full run artifact root: `/tmp/aho-live-suite-v3/artifacts`
@@ -48,7 +52,8 @@ Summary from `/tmp/aho-live-suite-v3/result.json`:
   "failed": 0,
   "not_installed": 0,
   "passed": 8,
-  "planned": 0
+  "planned": 0,
+  "provider_blocked": 0
 }
 ```
 

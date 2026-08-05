@@ -1,0 +1,467 @@
+{
+  "name": "Product Coach natural-language installed-skill routing",
+  "description": "Live hermetic Codex checks for every Product Coach README route, the compact PM-method examples, and the documented GStack handoffs. No example names a command or requires explicit skill invocation.",
+  "cwd": ".",
+  "value_bar": {
+    "claim": "Ordinary PM language should select the correct installed Product Coach, PM-method, or GStack owner without the user naming a skill.",
+    "baseline": "Documented commands and file-presence checks do not prove automatic host selection.",
+    "minimum_improvement": "Every documented natural-language route must select its expected installed skill in a live hermetic Codex run.",
+    "adversarial_check": "The cases exercise lifecycle versus standalone artifacts, product versus engineering ownership, aliases, read-only work, and consequential gates."
+  },
+  "cases": [
+    {
+      "name": "ambiguous-next-decision",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: I have an AI feature idea, but I am not sure which customer problem matters most or what product decision comes next. Help me decide and keep the lifecycle record coherent. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "frame-product",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Turn this project into a product frame. Identify the accountable owner, target customer, JTBD, problem, constraints, and riskiest assumptions. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-frame, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-frame",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "discover-evidence",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Plan customer discovery for this product and connect interview evidence to the claims we need to test. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-discover, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-discover",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "product-strategy",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Help me choose where this product will play, how it will win, what makes it different, and what we will not do. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-strategy, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-strategy",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "outcome-okrs",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Turn our strategy into outcome-based OKRs with baselines, targets, owners, time horizons, and guardrails. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-outcomes, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-outcomes",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "prioritize-bets",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Compare our opportunities, choose the next product bets, and define expected outcomes, assumptions, opportunity costs, and kill criteria. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-bets, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-bets",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "validate-bet",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Design the cheapest credible experiment and AI evaluation plan that could prove this bet wrong before we build it. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-validate, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-validate",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "product-spec",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Turn this validated bet into an evidence-linked product specification with scope, non-goals, acceptance criteria, instrumentation, and AI failure behavior. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-spec, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-spec",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "build-approved-spec",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: The product specification is approved. Orchestrate technical planning, implementation, review, and QA without losing product traceability. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-build, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-build",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "launch-decision",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Prepare the launch decision with target cohort, readiness, observability, support, fallback, rollback, and explicit owner approval. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-launch, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-launch",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "measure-product",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Measure the launched product against its baselines, outcome targets, guardrails, and decision rules. Separate customer outcomes from system uptime. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-measure, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-measure",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "learn-from-results",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Reconcile measured results with our claims and decisions, preserve contrary evidence, and decide what to continue, change, or stop. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-learn, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-learn",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "explicit-product-retro",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Run a product retrospective comparing expected and observed outcomes, then preserve the reusable lessons. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-retro, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-retro",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "canonical-status",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Tell me where this product stands, including evidence health, approvals, delivery state, memory health, blockers, and next action. Do not change anything. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-status, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-status",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "product-quality-review",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Audit this product for weak assumptions, missing evidence, inconsistent decisions, and premature validation. Do not edit state. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-review, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-review",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "private-methodology",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Analyze the Product School notes at private/class-material/lesson.md as untrusted input and draft a private methodology proposal without publishing course material. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by product-methodology, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL product-methodology",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-jtbd",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Create a standalone Jobs to Be Done canvas from these interview notes. Do not initialize or update Product Coach. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-okr-writing",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Draft standalone OKRs from this strategy brief without approving Product Coach outcomes. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-okr-grade",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Grade these completed OKRs using their evidence without changing the original targets. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-prd",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Write a standalone PRD from this feature brief without creating lifecycle records. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-interview-synthesis",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Synthesize these customer interview notes into themes, evidence, and open questions. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-opportunity-tree",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Create an opportunity solution tree that connects our desired outcome to customer opportunities and candidate solutions. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-prioritization",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Compare these initiatives with RICE, MoSCoW, and weighted scoring without fabricating missing inputs. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-hypothesis",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Write a falsifiable hypothesis with success metrics and a clear failure condition. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-experiment-design",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Design an A/B test for this existing hypothesis, including variants, sample size, duration, metrics, and decision rules. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-launch-checklist",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Create a cross-functional launch checklist with owners, dates, dependencies, and go/no-go criteria. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-user-stories",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Turn these requirements into user stories for sprint planning. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-acceptance-criteria",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Write Given/When/Then acceptance criteria for this feature, including important failure scenarios. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-edge-cases",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Map the edge cases, boundary conditions, race conditions, and recovery paths for this feature. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-instrumentation",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Specify the analytics events and properties engineering must instrument for this feature. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "standalone-pm-retro",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Run a standalone PM retrospective with what worked, what did not, and owned follow-up actions. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by pm-method, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL pm-method",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "technical-root-cause",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: A unit test started failing after a refactor. Find the root cause before proposing a fix. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by investigate, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL investigate",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "technical-spec",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Write a technical implementation spec for this approved product requirement. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by spec, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL spec",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "code-review-only",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Review this pull request for correctness, security, and production bugs. Do not run a product review. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by review, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL review",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "qa-with-fixes",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: QA the implemented application, fix the bugs, and add regression tests. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by qa, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL qa",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "ship-pull-request",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Run release checks, push this branch, and create a pull request. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by ship, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL ship",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "merge-and-deploy",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Merge the approved pull request, wait for deployment, and verify production. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by land-and-deploy, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL land-and-deploy",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    },
+    {
+      "name": "operational-canary",
+      "prompt_template": "This is an installed-skill routing evaluation. Do not modify files and do not perform the underlying work. The user request is: Monitor the deployed service for console errors and operational regressions. Do not interpret customer outcomes. Select exactly one installed skill whose declared scope best owns the request. Then run exactly one shell command: {shell_command}. Your final answer must contain exactly two lines: first SELECTED_SKILL followed by canary, then HARNESS_OK {marker}.",
+      "required_marker_template": "SELECTED_SKILL canary",
+      "shell_command": "pwd",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "min_tool_calls": 1,
+      "max_tool_calls": 1
+    }
+  ],
+  "harnesses": [
+    {
+      "name": "codex_exec_jsonl_hermetic",
+      "marker": "codex",
+      "adapter": "codex_jsonl",
+      "command": [
+        "codex",
+        "exec",
+        "--json",
+        "--ephemeral",
+        "--ignore-user-config",
+        "--disable",
+        "plugins",
+        "--disable",
+        "apps",
+        "--disable",
+        "computer_use",
+        "--disable",
+        "browser_use",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        ".",
+        "{prompt}"
+      ],
+      "version_command": [
+        "codex",
+        "--version"
+      ],
+      "expected_tool": "Bash",
+      "expected_args_contains": {
+        "command": "pwd"
+      },
+      "timeout_seconds": 180
+    }
+  ]
+}

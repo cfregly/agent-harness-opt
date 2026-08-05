@@ -474,7 +474,7 @@ def _frontmatter(text: str) -> dict[str, Any]:
             key, value = line.split(":", 1)
             key = key.strip()
             value = value.strip()
-            if value == "|":
+            if value in {"|", "|-", "|+", ">", ">-", ">+"}:
                 buf = []
             else:
                 data[key] = value.strip("'\"")

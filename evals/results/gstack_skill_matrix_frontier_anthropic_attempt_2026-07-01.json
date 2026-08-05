@@ -631,7 +631,7 @@
   },
   "live": true,
   "matrix": "gstack skill-routing matrix",
-  "matrix_path": "/Users/admin/dev/anthropic/claude-agent-harness-opt/evals/targets/gstack/gstack_skill_selection_matrix.json",
+  "matrix_path": "evals/targets/gstack/gstack_skill_selection_matrix.json",
   "max_cases": null,
   "passed": false,
   "provider_status": [

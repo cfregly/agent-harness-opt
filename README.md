@@ -424,11 +424,36 @@ adversarial prompts that make one boundary measurable. Each case names the expec
 confusable alternatives, a `check_family`, and any required argument checks. The point is to find a
 small prompt where the transcript can be judged without taste.
 
+For Product Coach, the target builder inventories the generated Product Coach skills, the one
+compact PM-method router, selected GStack skills, and the live GBrain tool catalog. It also writes a
+live Codex spec containing every natural-language route documented in the Product Coach README.
+Those prompts do not name a skill. This is what proves automatic selection instead of explicit
+command compliance.
+
+```bash
+python scripts/build_product_coach_skill_target.py
+python -m claude_agent_harness_opt matrix-coverage \
+  evals/targets/product-coach/product_coach_skill_dependency_matrix.json --markdown
+python -m claude_agent_harness_opt live-harness \
+  evals/live_harnesses/product_coach_codex_routing.json \
+  --out-dir /tmp/product-coach-routing-artifacts \
+  --out /tmp/product-coach-routing-result.json
+```
+
+The deterministic matrix checks Product Coach, PM Skills, GStack, and GBrain ownership boundaries.
+The live spec asks Codex to select from the installed catalog using ordinary PM requests. A README
+example is not treated as working until it has an owned matrix case and, when the route is an
+installed skill, a live selection case.
+
+If a provider hits an authentication, quota, billing, rate, or capacity limit, the live runner
+reports that as provider-blocked evidence and stops launching more paid cases. It does not mislabel
+an unavailable provider as a skill-routing failure.
+
 Run a corpus audit before claiming the matrix is broad enough:
 
 ```bash
 python -m claude_agent_harness_opt matrix-coverage evals/model_matrix/zymtrace_mcp_tool_selection.json --markdown
-python -m claude_agent_harness_opt matrix-coverage-suite evals/model_matrix evals/targets/gstack/gstack_skill_selection_matrix.json --markdown
+python -m claude_agent_harness_opt matrix-coverage-suite evals/model_matrix evals/targets/gstack/gstack_skill_selection_matrix.json evals/targets/product-coach/product_coach_skill_dependency_matrix.json --markdown
 ```
 
 `matrix-coverage` checks the matrix as an eval corpus before any provider call:

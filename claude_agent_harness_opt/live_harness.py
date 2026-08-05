@@ -70,16 +70,23 @@ def run_live_harness_spec(
     artifact_root.mkdir(parents=True, exist_ok=True)
 
     results = []
+    provider_block_reasons: dict[str, str] = {}
     for run in selected:
-        results.append(
-            _run_one(
-                run,
-                env=env,
-                redactions=redactions,
-                artifact_root=artifact_root,
-                dry_run=dry_run,
-            )
+        harness_key = str(run["harness"].get("name", "harness"))
+        provider_block_reason = provider_block_reasons.get(harness_key)
+        if provider_block_reason:
+            results.append(_blocked_result(run, provider_block_reason))
+            continue
+        result = _run_one(
+            run,
+            env=env,
+            redactions=redactions,
+            artifact_root=artifact_root,
+            dry_run=dry_run,
         )
+        results.append(result)
+        if result.get("status") == "provider_blocked":
+            provider_block_reasons[harness_key] = str(result.get("provider_block_reason") or "provider blocked the live run")
 
     summary = _summary(results, dry_run=dry_run)
     return {
@@ -98,7 +105,7 @@ def run_live_harness_spec(
         "env_keys_loaded": sorted(env_values),
         "harnesses": [harness.get("name", "") for harness in spec.get("harnesses", [])],
         "name": spec.get("name", str(path)),
-        "passed": summary["failed"] == 0 and summary["errors"] == 0 and summary["not_installed"] == 0,
+        "passed": summary["failed"] == 0 and summary["errors"] == 0 and summary["not_installed"] == 0 and summary["provider_blocked"] == 0,
         "results": results,
         "source": spec.get("source", {}),
         "spec_path": spec.get("_spec_path", str(path)),
@@ -124,6 +131,7 @@ def render_live_harness_markdown(result: dict[str, Any]) -> str:
         f"| Passed | {summary['passed']} |",
         f"| Failed | {summary['failed']} |",
         f"| Errors | {summary['errors']} |",
+        f"| Provider blocked | {summary['provider_blocked']} |",
         f"| Not installed | {summary['not_installed']} |",
         f"| Directed-thinking visible | {summary['directed_thinking_visible']} |",
         "",
@@ -287,6 +295,19 @@ def _run_one(
         )
         return result
 
+    provider_block_reason = _provider_block_reason(combined) if completed.returncode != 0 else None
+    if provider_block_reason:
+        result.update({
+            "directed_thinking_passed": False,
+            "error": provider_block_reason,
+            "findings": [f"Provider blocked the live run: {provider_block_reason}"],
+            "provider_block_reason": provider_block_reason,
+            "status": "provider_blocked",
+            "tool_call_count": 0,
+            "tool_use_passed": False,
+        })
+        return result
+
     trace_result = _normalize_and_review(
         harness,
         case,
@@ -303,6 +324,26 @@ def _run_one(
         status = "auth_failed"
     result["status"] = status
     return result
+
+
+def _blocked_result(run: dict[str, Any], reason: str) -> dict[str, Any]:
+    harness = run["harness"]
+    case = run["case"]
+    context = _context(harness, case)
+    return {
+        "adapter": harness.get("adapter", ""),
+        "case": str(case.get("name", "case")),
+        "command": _command_for_report(_format_command(harness.get("command", []), context)),
+        "directed_thinking_passed": False,
+        "error": reason,
+        "findings": ["Skipped after an earlier case established that the provider is blocked."],
+        "harness": str(harness.get("name", "harness")),
+        "provider_block_reason": reason,
+        "required": bool(harness.get("required", True)),
+        "status": "provider_blocked",
+        "tool_call_count": 0,
+        "tool_use_passed": False,
+    }
 
 
 def _normalize_and_review(
@@ -502,6 +543,7 @@ def _summary(results: list[dict[str, Any]], *, dry_run: bool) -> dict[str, int]:
             "not_installed": 0,
             "passed": 0,
             "planned": len(results),
+            "provider_blocked": 0,
         }
     return {
         "directed_thinking_visible": sum(1 for item in results if item.get("directed_thinking_passed")),
@@ -510,6 +552,7 @@ def _summary(results: list[dict[str, Any]], *, dry_run: bool) -> dict[str, int]:
         "not_installed": sum(1 for item in results if item.get("status") == "not_installed"),
         "passed": sum(1 for item in results if item.get("status") == "passed"),
         "planned": 0,
+        "provider_blocked": sum(1 for item in results if item.get("status") == "provider_blocked"),
     }
 
 
@@ -552,6 +595,15 @@ def _slug(value: str) -> str:
 def _looks_like_auth_failure(text: str) -> bool:
     lower = text.lower()
     return any(term in lower for term in ("sign in", "not logged in", "login", "authentication"))
+
+
+def _provider_block_reason(text: str) -> str | None:
+    lower = text.lower()
+    if any(term in lower for term in ("usage limit", "insufficient_quota", "quota exceeded", "purchase more credits", "billing limit")):
+        return "provider usage or billing limit reached"
+    if any(term in lower for term in ("rate limit exceeded", "too many requests", "capacity limit")):
+        return "provider rate or capacity limit reached"
+    return None
 
 
 def _md_cell(value: str) -> str:

@@ -85,7 +85,7 @@ python scripts/check_project_instructions.py
 python scripts/check_package_surface.py
 python scripts/check_finding_packets.py
 python scripts/check_eval_surfaces.py
-python -m claude_agent_harness_opt matrix-coverage-suite evals/model_matrix evals/targets/gstack/gstack_skill_selection_matrix.json --strict --out /tmp/model-matrix-coverage-suite.json
+python -m claude_agent_harness_opt matrix-coverage-suite evals/model_matrix evals/targets/gstack/gstack_skill_selection_matrix.json evals/targets/product-coach/product_coach_skill_dependency_matrix.json --strict --out /tmp/model-matrix-coverage-suite.json
 python -m compileall claude_agent_harness_opt scripts
 python -m unittest discover -s tests -q
 ```

@@ -88,7 +88,7 @@ class CheckDocsNavigationScriptTests(unittest.TestCase):
         self.assertIn("layout directory missing: missing_dir/", joined)
         self.assertIn("layout file missing: missing_dir/missing.py", joined)
 
-    def test_pyproject_entry_points_reject_mismatched_name(self):
+    def test_pyproject_entry_points_reject_wrong_public_h1(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             (root / "README.md").write_text("# readme-name\n", encoding="utf-8")
@@ -107,7 +107,7 @@ class CheckDocsNavigationScriptTests(unittest.TestCase):
             failures = _check_pyproject_entry_points(root)
 
         joined = "\n".join(failures)
-        self.assertIn("project.name must match README H1", joined)
+        self.assertIn("README.md: H1 must be public repo name agent-harness-opt", joined)
         self.assertIn("script bad target invalid", joined)
 
 
