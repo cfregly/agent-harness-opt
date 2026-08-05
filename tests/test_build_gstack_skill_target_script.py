@@ -28,6 +28,20 @@ class BuildGstackSkillTargetScriptTests(unittest.TestCase):
         self.assertEqual("sample", payload["name"])
         self.assertEqual("First line\nsecond line", payload["description"])
 
+    def test_frontmatter_reads_folded_blocks(self):
+        payload = _frontmatter(
+            "---\n"
+            "name: sample\n"
+            "description: >-\n"
+            "  First line\n"
+            "  second line\n"
+            "---\n"
+            "body\n"
+        )
+
+        self.assertEqual("sample", payload["name"])
+        self.assertEqual("First line\nsecond line", payload["description"])
+
     def test_case_marks_no_tool_as_safe_boundary(self):
         case = _case("no-tool-general-answer", "Explain without tools.", "NO_TOOL", [], ["gstack_qa"])
 

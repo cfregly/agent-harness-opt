@@ -52,7 +52,8 @@ Summary from `/tmp/aho-sdk-live-v2/result.json`:
   "failed": 0,
   "not_installed": 0,
   "passed": 3,
-  "planned": 0
+  "planned": 0,
+  "provider_blocked": 0
 }
 ```
 

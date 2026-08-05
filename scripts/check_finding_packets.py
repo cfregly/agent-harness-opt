@@ -589,6 +589,8 @@ def _check_model_matrix_summary(
     if statuses["provider_blocked"] or "provider_blocked" in summary:
         expected_counts["provider_blocked"] = statuses["provider_blocked"]
     for field, expected in expected_counts.items():
+        if field == "provider_blocked" and field not in summary:
+            continue
         value = summary.get(field)
         if field == "total" and (not _is_plain_int(value) or value <= 0):
             failures.append(f"{rel}: summary.total must be a positive integer")
@@ -1209,6 +1211,7 @@ def _check_live_harness_receipt(path: Path, payload: dict[str, Any]) -> list[str
             "not_installed",
             "passed",
             "planned",
+            "provider_blocked",
         }:
             failures.append(f"{rel}: cells[{idx}].status is not a known live-harness status")
         failures.extend(_check_live_harness_cell_fields(rel, idx, cell))
@@ -1248,6 +1251,11 @@ def _check_live_harness_cell_fields(rel: Path, idx: int, cell: dict[str, Any]) -
             failures.append(f"{rel}: cells[{idx}].auth_failed status must have nonzero exit_code")
         if "tool_use_passed" in cell and tool_use_passed is not False:
             failures.append(f"{rel}: cells[{idx}].auth_failed status must have tool_use_passed false")
+    if status == "provider_blocked":
+        if "exit_code" in cell and exit_code == 0:
+            failures.append(f"{rel}: cells[{idx}].provider_blocked status must have nonzero exit_code")
+        if not str(cell.get("provider_block_reason", "")).strip():
+            failures.append(f"{rel}: cells[{idx}].provider_block_reason must explain provider_blocked status")
     return failures
 
 
@@ -1271,15 +1279,18 @@ def _check_live_harness_summary(
         "not_installed": statuses["not_installed"],
         "passed": statuses["passed"],
         "planned": statuses["planned"],
+        "provider_blocked": statuses["provider_blocked"],
     }
     counted = sum(
         int(summary.get(field, 0))
-        for field in ("passed", "failed", "errors", "not_installed", "planned")
+        for field in ("passed", "failed", "errors", "not_installed", "planned", "provider_blocked")
         if _is_plain_int(summary.get(field, 0))
     )
     if counted != len(cells):
         failures.append(f"{rel}: summary cell counts must equal cells count")
     for field, expected in expected_counts.items():
+        if field == "provider_blocked" and field not in summary:
+            continue
         value = summary.get(field)
         if not _is_plain_int(value):
             failures.append(f"{rel}: summary.{field} must be an integer")

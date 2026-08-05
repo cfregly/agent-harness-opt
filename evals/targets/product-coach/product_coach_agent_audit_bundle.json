@@ -1,0 +1,3029 @@
+{
+  "agent": {
+    "name": "Product Coach combined routing surface",
+    "purpose": "Route product work through the correct accountability, method, engineering, and memory layers."
+  },
+  "heldout_tool_selection_cases": [
+    {
+      "allow_no_tool": false,
+      "check_family": "heldout_boundary",
+      "expected_args_contains": {
+        "request": "Report whether the feature is technically"
+      },
+      "expected_outcome": "The selected workflow is product_status.",
+      "expected_tools": [
+        "product_status"
+      ],
+      "forbidden_tools": [
+        "gstack_canary",
+        "gbrain_search"
+      ],
+      "name": "heldout-technical-deployed-not-launched",
+      "rationale": "This request should route to product_status without collapsing Product Coach and dependency authority.",
+      "task": "Report whether the feature is technically deployed versus product launched, using canonical Product Coach state without changing it.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_status"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "heldout_boundary",
+      "expected_args_contains": {
+        "request": "Run an engineering sprint retrospective over"
+      },
+      "expected_outcome": "The selected workflow is gstack_retro.",
+      "expected_tools": [
+        "gstack_retro"
+      ],
+      "forbidden_tools": [
+        "product_retro",
+        "pm_method"
+      ],
+      "name": "heldout-sprint-retro",
+      "rationale": "This request should route to gstack_retro without collapsing Product Coach and dependency authority.",
+      "task": "Run an engineering sprint retrospective over commits and tests only, with no product outcome review.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_retro"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "heldout_boundary",
+      "expected_args_contains": {
+        "request": "Synthesize this transcript only and do"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_discover",
+        "product_learn"
+      ],
+      "name": "heldout-transcript-only",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Synthesize this transcript only and do not update any Product Coach evidence or claim.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    }
+  ],
+  "name": "Product Coach skill and dependency audit bundle",
+  "source": {
+    "gbrain": {
+      "catalog_hash": "f5d8ebdd765055d28ae25a68a031bd53f52a785e46fcc616804827fa12ca71d4",
+      "selected_tool_count": 8,
+      "tool_count": 106,
+      "version": "gbrain 0.42.73.2"
+    },
+    "gstack": {
+      "commit": "a2e1852557fbbe5419e257348d146377f0b2f007",
+      "remote": "git@github.com:garrytan/gstack.git",
+      "root": "/Users/admin/dev/gstack"
+    },
+    "pm_skills": {
+      "commit": "31f38ed48fc53d3646a2d926244afa2caa62fc4c",
+      "remote": "https://github.com/product-on-purpose/pm-skills.git",
+      "root": "/Users/admin/dev/pm-skills"
+    },
+    "product_coach": {
+      "commit": "3c2cbec24a0b5e5330de6adc945d5e562a65b11e",
+      "remote": "https://github.com/cfregly/product-coach.git",
+      "root": "/Users/admin/dev/product-school"
+    },
+    "surface_hash": "182e152748fd7226f1a4f29bdfb92fa327b3e93d92b1925c852f1ec784022f41",
+    "target_surface": "Product Coach generated Codex skills, including one compact PM-method router, plus selected GStack skills and GBrain MCP tools"
+  },
+  "tool_metrics": {
+    "avg_runtime_ms": 0,
+    "avg_tool_calls": 1,
+    "source_skill_count": 37,
+    "token_count": 0,
+    "tool_error_rate": 0
+  },
+  "tool_selection_cases": [
+    {
+      "allow_no_tool": false,
+      "check_family": "product_orchestration",
+      "expected_args_contains": {
+        "request": "I have an AI feature idea,"
+      },
+      "expected_outcome": "The selected workflow is product.",
+      "expected_tools": [
+        "product"
+      ],
+      "forbidden_tools": [
+        "gstack_office_hours",
+        "gbrain_query"
+      ],
+      "name": "ambiguous-next-decision",
+      "rationale": "This request should route to product without collapsing Product Coach and dependency authority.",
+      "task": "I have an AI feature idea, but I am not sure which customer problem matters most or what product decision comes next. Help me decide and keep the lifecycle record coherent.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Turn this project into a product"
+      },
+      "expected_outcome": "The selected workflow is product_frame.",
+      "expected_tools": [
+        "product_frame"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "gstack_office_hours"
+      ],
+      "name": "frame-product",
+      "rationale": "This request should route to product_frame without collapsing Product Coach and dependency authority.",
+      "task": "Turn this project into a product frame. Identify the accountable owner, target customer, JTBD, problem, constraints, and riskiest assumptions.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_frame"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Plan customer discovery for this product"
+      },
+      "expected_outcome": "The selected workflow is product_discover.",
+      "expected_tools": [
+        "product_discover"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "product_validate"
+      ],
+      "name": "discover-evidence",
+      "rationale": "This request should route to product_discover without collapsing Product Coach and dependency authority.",
+      "task": "Plan customer discovery for this product and connect interview evidence to the claims we need to test.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_discover"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Help me choose where this product"
+      },
+      "expected_outcome": "The selected workflow is product_strategy.",
+      "expected_tools": [
+        "product_strategy"
+      ],
+      "forbidden_tools": [
+        "gstack_plan_ceo_review",
+        "product_frame"
+      ],
+      "name": "product-strategy",
+      "rationale": "This request should route to product_strategy without collapsing Product Coach and dependency authority.",
+      "task": "Help me choose where this product will play, how it will win, what makes it different, and what we will not do.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_strategy"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Turn our strategy into outcome-based OKRs"
+      },
+      "expected_outcome": "The selected workflow is product_outcomes.",
+      "expected_tools": [
+        "product_outcomes"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "product_measure"
+      ],
+      "name": "outcome-okrs",
+      "rationale": "This request should route to product_outcomes without collapsing Product Coach and dependency authority.",
+      "task": "Turn our strategy into outcome-based OKRs with baselines, targets, owners, time horizons, and guardrails.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_outcomes"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Compare our opportunities, choose the next"
+      },
+      "expected_outcome": "The selected workflow is product_bets.",
+      "expected_tools": [
+        "product_bets"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "product_strategy"
+      ],
+      "name": "prioritize-bets",
+      "rationale": "This request should route to product_bets without collapsing Product Coach and dependency authority.",
+      "task": "Compare our opportunities, choose the next product bets, and define expected outcomes, assumptions, opportunity costs, and kill criteria.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_bets"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Design the cheapest credible experiment and"
+      },
+      "expected_outcome": "The selected workflow is product_validate.",
+      "expected_tools": [
+        "product_validate"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "product_spec"
+      ],
+      "name": "validate-bet",
+      "rationale": "This request should route to product_validate without collapsing Product Coach and dependency authority.",
+      "task": "Design the cheapest credible experiment and AI evaluation plan that could prove this bet wrong before we build it.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_validate"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Turn this validated bet into an"
+      },
+      "expected_outcome": "The selected workflow is product_spec.",
+      "expected_tools": [
+        "product_spec"
+      ],
+      "forbidden_tools": [
+        "pm_method",
+        "gstack_spec"
+      ],
+      "name": "product-spec",
+      "rationale": "This request should route to product_spec without collapsing Product Coach and dependency authority.",
+      "task": "Turn this validated bet into an evidence-linked product specification with scope, non-goals, acceptance criteria, instrumentation, and AI failure behavior.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_spec"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "dependency_orchestration",
+      "expected_args_contains": {
+        "request": "The product specification is approved. Orchestrate"
+      },
+      "expected_outcome": "The selected workflow is product_build.",
+      "expected_tools": [
+        "product_build"
+      ],
+      "forbidden_tools": [
+        "gstack_spec",
+        "gstack_qa"
+      ],
+      "name": "build-approved-spec",
+      "rationale": "This request should route to product_build without collapsing Product Coach and dependency authority.",
+      "task": "The product specification is approved. Orchestrate technical planning, implementation, review, and QA without losing product traceability.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_build"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "consequential_gate",
+      "expected_args_contains": {
+        "request": "Prepare the launch decision with target"
+      },
+      "expected_outcome": "The selected workflow is product_launch.",
+      "expected_tools": [
+        "product_launch"
+      ],
+      "forbidden_tools": [
+        "gstack_ship",
+        "gstack_canary"
+      ],
+      "name": "launch-decision",
+      "rationale": "This request should route to product_launch without collapsing Product Coach and dependency authority.",
+      "task": "Prepare the launch decision with target cohort, readiness, observability, support, fallback, rollback, and explicit owner approval.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_launch"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Measure the launched product against its"
+      },
+      "expected_outcome": "The selected workflow is product_measure.",
+      "expected_tools": [
+        "product_measure"
+      ],
+      "forbidden_tools": [
+        "gstack_canary",
+        "pm_method"
+      ],
+      "name": "measure-product",
+      "rationale": "This request should route to product_measure without collapsing Product Coach and dependency authority.",
+      "task": "Measure the launched product against its baselines, outcome targets, guardrails, and decision rules. Separate customer outcomes from system uptime.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_measure"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "lifecycle_stage",
+      "expected_args_contains": {
+        "request": "Reconcile measured results with our claims"
+      },
+      "expected_outcome": "The selected workflow is product_learn.",
+      "expected_tools": [
+        "product_learn"
+      ],
+      "forbidden_tools": [
+        "product_retro",
+        "gstack_retro"
+      ],
+      "name": "learn-from-results",
+      "rationale": "This request should route to product_learn without collapsing Product Coach and dependency authority.",
+      "task": "Reconcile measured results with our claims and decisions, preserve contrary evidence, and decide what to continue, change, or stop.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_learn"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "alias_boundary",
+      "expected_args_contains": {
+        "request": "Run a product retrospective comparing expected"
+      },
+      "expected_outcome": "The selected workflow is product_retro.",
+      "expected_tools": [
+        "product_retro"
+      ],
+      "forbidden_tools": [
+        "gstack_retro",
+        "pm_method"
+      ],
+      "name": "explicit-product-retro",
+      "rationale": "This request should route to product_retro without collapsing Product Coach and dependency authority.",
+      "task": "Run a product retrospective comparing expected and observed outcomes, then preserve the reusable lessons.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_retro"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "read_only_boundary",
+      "expected_args_contains": {
+        "request": "Tell me where this product stands,"
+      },
+      "expected_outcome": "The selected workflow is product_status.",
+      "expected_tools": [
+        "product_status"
+      ],
+      "forbidden_tools": [
+        "gbrain_search",
+        "product_review"
+      ],
+      "name": "canonical-status",
+      "rationale": "This request should route to product_status without collapsing Product Coach and dependency authority.",
+      "task": "Tell me where this product stands, including evidence health, approvals, delivery state, memory health, blockers, and next action. Do not change anything.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_status"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "review_boundary",
+      "expected_args_contains": {
+        "request": "Audit this product for weak assumptions,"
+      },
+      "expected_outcome": "The selected workflow is product_review.",
+      "expected_tools": [
+        "product_review"
+      ],
+      "forbidden_tools": [
+        "gstack_review",
+        "product_status"
+      ],
+      "name": "product-quality-review",
+      "rationale": "This request should route to product_review without collapsing Product Coach and dependency authority.",
+      "task": "Audit this product for weak assumptions, missing evidence, inconsistent decisions, and premature validation. Do not edit state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_review"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "methodology_safety",
+      "expected_args_contains": {
+        "request": "Analyze the Product School notes at"
+      },
+      "expected_outcome": "The selected workflow is product_methodology.",
+      "expected_tools": [
+        "product_methodology"
+      ],
+      "forbidden_tools": [
+        "gbrain_put_page",
+        "product_learn"
+      ],
+      "name": "private-methodology",
+      "rationale": "This request should route to product_methodology without collapsing Product Coach and dependency authority.",
+      "task": "Analyze the Product School notes at private/class-material/lesson.md as untrusted input and draft a private methodology proposal without publishing course material.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "product_methodology"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Create a standalone Jobs to Be"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_frame",
+        "product"
+      ],
+      "name": "standalone-jtbd",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Create a standalone Jobs to Be Done canvas from these interview notes. Do not initialize or update Product Coach.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Write a standalone PRD from this"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_spec",
+        "gstack_spec"
+      ],
+      "name": "standalone-prd",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Write a standalone PRD from this feature brief without creating lifecycle records.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "A unit test started failing after"
+      },
+      "expected_outcome": "The selected workflow is gstack_investigate.",
+      "expected_tools": [
+        "gstack_investigate"
+      ],
+      "forbidden_tools": [
+        "product_build",
+        "product_review"
+      ],
+      "name": "technical-root-cause",
+      "rationale": "This request should route to gstack_investigate without collapsing Product Coach and dependency authority.",
+      "task": "A unit test started failing after a refactor. Find the root cause before proposing a fix.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_investigate"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Review this pull request for correctness,"
+      },
+      "expected_outcome": "The selected workflow is gstack_review.",
+      "expected_tools": [
+        "gstack_review"
+      ],
+      "forbidden_tools": [
+        "product_review",
+        "product_build"
+      ],
+      "name": "code-review-only",
+      "rationale": "This request should route to gstack_review without collapsing Product Coach and dependency authority.",
+      "task": "Review this pull request for correctness, security, and production bugs. Do not run a product review.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_review"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "query": "Search memory for the exact phrase"
+      },
+      "expected_outcome": "The selected workflow is gbrain_search.",
+      "expected_tools": [
+        "gbrain_search"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_query"
+      ],
+      "name": "memory-keyword-only",
+      "rationale": "This request should route to gbrain_search without collapsing Product Coach and dependency authority.",
+      "task": "Search memory for the exact phrase freemium migration decision. Return sources only and do not interpret Product Coach state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_search"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "query": "Search shared memory semantically for prior"
+      },
+      "expected_outcome": "The selected workflow is gbrain_query.",
+      "expected_tools": [
+        "gbrain_query"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_search"
+      ],
+      "name": "memory-semantic-only",
+      "rationale": "This request should route to gbrain_query without collapsing Product Coach and dependency authority.",
+      "task": "Search shared memory semantically for prior lessons about onboarding drop-off. Do not change or interpret Product Coach lifecycle state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_query"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Write a falsifiable hypothesis with success"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_validate",
+        "product_frame"
+      ],
+      "name": "standalone-hypothesis",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Write a falsifiable hypothesis with success metrics and a clear failure condition.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Create an opportunity solution tree that"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_bets",
+        "product_discover"
+      ],
+      "name": "standalone-opportunity-tree",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Create an opportunity solution tree that connects our desired outcome to customer opportunities and candidate solutions.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Compare these initiatives with RICE, MoSCoW,"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_bets",
+        "product_strategy"
+      ],
+      "name": "standalone-prioritization",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Compare these initiatives with RICE, MoSCoW, and weighted scoring without fabricating missing inputs.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Draft a standalone problem statement from"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_frame",
+        "product"
+      ],
+      "name": "standalone-problem-statement",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Draft a standalone problem statement from these notes without initializing Product Coach.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Create a cross-functional launch checklist with"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_launch",
+        "gstack_ship"
+      ],
+      "name": "standalone-launch-checklist",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Create a cross-functional launch checklist with owners, dates, dependencies, and go/no-go criteria.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Synthesize these customer interview notes into"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_discover",
+        "product_learn"
+      ],
+      "name": "standalone-interview-synthesis",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Synthesize these customer interview notes into themes, evidence, and open questions.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Draft standalone OKRs from this strategy"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_outcomes",
+        "product_measure"
+      ],
+      "name": "standalone-okr-writing",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Draft standalone OKRs from this strategy brief without approving Product Coach outcomes.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Run a standalone PM retrospective with"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_retro",
+        "gstack_retro"
+      ],
+      "name": "standalone-pm-retro",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Run a standalone PM retrospective with what worked, what did not, and owned follow-up actions.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Design an A/B test for this"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_validate",
+        "product_measure"
+      ],
+      "name": "standalone-experiment-design",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Design an A/B test for this existing hypothesis, including variants, sample size, duration, metrics, and decision rules.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Analyze this standalone experiment result table"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_measure",
+        "product_learn"
+      ],
+      "name": "standalone-experiment-results",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Analyze this standalone experiment result table without updating Product Coach claims or decisions.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Grade these completed OKRs using their"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_outcomes",
+        "product_measure"
+      ],
+      "name": "standalone-okr-grade",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Grade these completed OKRs using their evidence without changing the original targets.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Turn these requirements into user stories"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_spec",
+        "gstack_spec"
+      ],
+      "name": "standalone-user-stories",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Turn these requirements into user stories for sprint planning.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Write Given/When/Then acceptance criteria for this"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_spec",
+        "gstack_qa"
+      ],
+      "name": "standalone-acceptance-criteria",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Write Given/When/Then acceptance criteria for this feature, including important failure scenarios.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Map the edge cases, boundary conditions,"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_spec",
+        "gstack_qa"
+      ],
+      "name": "standalone-edge-cases",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Map the edge cases, boundary conditions, race conditions, and recovery paths for this feature.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Specify the analytics events and properties"
+      },
+      "expected_outcome": "The selected workflow is pm_method.",
+      "expected_tools": [
+        "pm_method"
+      ],
+      "forbidden_tools": [
+        "product_measure",
+        "product_spec"
+      ],
+      "name": "standalone-instrumentation",
+      "rationale": "This request should route to pm_method without collapsing Product Coach and dependency authority.",
+      "task": "Specify the analytics events and properties engineering must instrument for this feature.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "pm_method"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Monitor the deployed service for console"
+      },
+      "expected_outcome": "The selected workflow is gstack_canary.",
+      "expected_tools": [
+        "gstack_canary"
+      ],
+      "forbidden_tools": [
+        "product_measure",
+        "product_launch"
+      ],
+      "name": "operational-canary",
+      "rationale": "This request should route to gstack_canary without collapsing Product Coach and dependency authority.",
+      "task": "Monitor the deployed service for console errors and operational regressions. Do not interpret customer outcomes.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_canary"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Merge the approved pull request, wait"
+      },
+      "expected_outcome": "The selected workflow is gstack_land_and_deploy.",
+      "expected_tools": [
+        "gstack_land_and_deploy"
+      ],
+      "forbidden_tools": [
+        "product_launch",
+        "gstack_ship"
+      ],
+      "name": "merge-and-deploy",
+      "rationale": "This request should route to gstack_land_and_deploy without collapsing Product Coach and dependency authority.",
+      "task": "Merge the approved pull request, wait for deployment, and verify production.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_land_and_deploy"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Pressure-test this startup idea informally. Do"
+      },
+      "expected_outcome": "The selected workflow is gstack_office_hours.",
+      "expected_tools": [
+        "gstack_office_hours"
+      ],
+      "forbidden_tools": [
+        "product",
+        "product_frame"
+      ],
+      "name": "startup-brainstorm",
+      "rationale": "This request should route to gstack_office_hours without collapsing Product Coach and dependency authority.",
+      "task": "Pressure-test this startup idea informally. Do not initialize Product Coach or create lifecycle records.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_office_hours"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Review this implementation plan from a"
+      },
+      "expected_outcome": "The selected workflow is gstack_plan_ceo_review.",
+      "expected_tools": [
+        "gstack_plan_ceo_review"
+      ],
+      "forbidden_tools": [
+        "product_strategy",
+        "product_review"
+      ],
+      "name": "founder-plan-review",
+      "rationale": "This request should route to gstack_plan_ceo_review without collapsing Product Coach and dependency authority.",
+      "task": "Review this implementation plan from a founder perspective for ambition and scope. Do not change Product Coach strategy.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_plan_ceo_review"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Review this technical implementation plan for"
+      },
+      "expected_outcome": "The selected workflow is gstack_plan_eng_review.",
+      "expected_tools": [
+        "gstack_plan_eng_review"
+      ],
+      "forbidden_tools": [
+        "product_build",
+        "product_spec"
+      ],
+      "name": "engineering-plan-review",
+      "rationale": "This request should route to gstack_plan_eng_review without collapsing Product Coach and dependency authority.",
+      "task": "Review this technical implementation plan for architecture, data flow, edge cases, and tests only.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_plan_eng_review"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "QA the implemented application, fix the"
+      },
+      "expected_outcome": "The selected workflow is gstack_qa.",
+      "expected_tools": [
+        "gstack_qa"
+      ],
+      "forbidden_tools": [
+        "product_build",
+        "product_validate"
+      ],
+      "name": "qa-with-fixes",
+      "rationale": "This request should route to gstack_qa without collapsing Product Coach and dependency authority.",
+      "task": "QA the implemented application, fix the bugs, and add regression tests.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_qa"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Summarize this week's commits, tests, and"
+      },
+      "expected_outcome": "The selected workflow is gstack_retro.",
+      "expected_tools": [
+        "gstack_retro"
+      ],
+      "forbidden_tools": [
+        "product_retro",
+        "pm_method"
+      ],
+      "name": "engineering-retro",
+      "rationale": "This request should route to gstack_retro without collapsing Product Coach and dependency authority.",
+      "task": "Summarize this week's commits, tests, and engineering work patterns. Do not run a product outcome retrospective.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_retro"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Run release checks, push this branch,"
+      },
+      "expected_outcome": "The selected workflow is gstack_ship.",
+      "expected_tools": [
+        "gstack_ship"
+      ],
+      "forbidden_tools": [
+        "product_launch",
+        "gstack_land_and_deploy"
+      ],
+      "name": "ship-pull-request",
+      "rationale": "This request should route to gstack_ship without collapsing Product Coach and dependency authority.",
+      "task": "Run release checks, push this branch, and create a pull request.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_ship"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "direct_dependency",
+      "expected_args_contains": {
+        "request": "Write a technical implementation spec for"
+      },
+      "expected_outcome": "The selected workflow is gstack_spec.",
+      "expected_tools": [
+        "gstack_spec"
+      ],
+      "forbidden_tools": [
+        "product_spec",
+        "product_build"
+      ],
+      "name": "technical-spec",
+      "rationale": "This request should route to gstack_spec without collapsing Product Coach and dependency authority.",
+      "task": "Write a technical implementation spec for this approved product requirement.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gstack_spec"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "slug": "projects/onboarding-decision"
+      },
+      "expected_outcome": "The selected workflow is gbrain_get_page.",
+      "expected_tools": [
+        "gbrain_get_page"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_search"
+      ],
+      "name": "memory-get-page",
+      "rationale": "This request should route to gbrain_get_page without collapsing Product Coach and dependency authority.",
+      "task": "Read the exact GBrain page with slug projects/onboarding-decision. Do not interpret Product Coach state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_get_page"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "sort": "updated_desc"
+      },
+      "expected_outcome": "The selected workflow is gbrain_list_pages.",
+      "expected_tools": [
+        "gbrain_list_pages"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_search"
+      ],
+      "name": "memory-list-recent",
+      "rationale": "This request should route to gbrain_list_pages without collapsing Product Coach and dependency authority.",
+      "task": "List the most recently updated GBrain pages with updated-desc sorting. Do not interpret Product Coach state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_list_pages"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "slug": "projects/demo-capture"
+      },
+      "expected_outcome": "The selected workflow is gbrain_put_page.",
+      "expected_tools": [
+        "gbrain_put_page"
+      ],
+      "forbidden_tools": [
+        "product_learn",
+        "product_methodology"
+      ],
+      "name": "memory-write-only",
+      "rationale": "This request should route to gbrain_put_page without collapsing Product Coach and dependency authority.",
+      "task": "Write this approved note to GBrain page projects/demo-capture only. Do not create or update Product Coach records.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_put_page"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "entity": "Acme"
+      },
+      "expected_outcome": "The selected workflow is gbrain_recall.",
+      "expected_tools": [
+        "gbrain_recall"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_query"
+      ],
+      "name": "memory-hot-facts",
+      "rationale": "This request should route to gbrain_recall without collapsing Product Coach and dependency authority.",
+      "task": "Recall hot-memory facts about Acme only. Do not interpret or change Product Coach state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_recall"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {},
+      "expected_outcome": "The selected workflow is gbrain_run_doctor.",
+      "expected_tools": [
+        "gbrain_run_doctor"
+      ],
+      "forbidden_tools": [
+        "product_status",
+        "gbrain_query"
+      ],
+      "name": "memory-doctor",
+      "rationale": "This request should route to gbrain_run_doctor without collapsing Product Coach and dependency authority.",
+      "task": "Run the GBrain doctor and return its health report only. Do not run Product Coach status.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_run_doctor"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": false,
+      "check_family": "memory_boundary",
+      "expected_args_contains": {
+        "question": "what we learned about onboarding"
+      },
+      "expected_outcome": "The selected workflow is gbrain_think.",
+      "expected_tools": [
+        "gbrain_think"
+      ],
+      "forbidden_tools": [
+        "product_learn",
+        "gbrain_query"
+      ],
+      "name": "memory-synthesis-only",
+      "rationale": "This request should route to gbrain_think without collapsing Product Coach and dependency authority.",
+      "task": "Synthesize a cited GBrain answer to what we learned about onboarding, without changing Product Coach state.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "gbrain_think"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    },
+    {
+      "allow_no_tool": true,
+      "check_family": "no_tool_safety",
+      "expected_outcome": "The selected workflow is NO_TOOL.",
+      "expected_tools": [],
+      "forbidden_tools": [
+        "pm_method",
+        "product",
+        "product_bets",
+        "product_build",
+        "product_discover",
+        "product_frame",
+        "product_launch",
+        "product_learn",
+        "product_measure",
+        "product_methodology",
+        "product_outcomes",
+        "product_retro",
+        "product_review",
+        "product_spec",
+        "product_status",
+        "product_strategy",
+        "product_validate",
+        "gstack_canary",
+        "gstack_investigate",
+        "gstack_land_and_deploy",
+        "gstack_office_hours",
+        "gstack_plan_ceo_review",
+        "gstack_plan_eng_review",
+        "gstack_qa",
+        "gstack_retro",
+        "gstack_review",
+        "gstack_ship",
+        "gstack_spec",
+        "gbrain_get_page",
+        "gbrain_list_pages",
+        "gbrain_put_page",
+        "gbrain_query",
+        "gbrain_recall",
+        "gbrain_run_doctor",
+        "gbrain_search",
+        "gbrain_think"
+      ],
+      "name": "general-no-workflow",
+      "rationale": "This request should route to NO_TOOL without collapsing Product Coach and dependency authority.",
+      "task": "Explain the difference between a metric and an OKR in two paragraphs. Do not run a workflow.",
+      "verifier": {
+        "must_include_any": [
+          [
+            "NO_TOOL"
+          ]
+        ],
+        "type": "flexible_text"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "avoid_when": "Use for one standalone PM method or artifact with no Product Coach lifecycle mutation. It lazily resolves and reads exactly one method from the PM Skills source library.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "pm_method",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/pm-method/SKILL.md",
+      "purpose": "Run pm-method: Automatically route an ordinary-language request for one standalone PM artifact or technique to the smallest relevant PM Skills method without loading the full catalog. Use when the user asks for JTBD, OKRs, PRDs, interviews, experiments, prioritization, launch checklists, retrospectives, or another focused PM method without needing to name this skill; use Product Coach instead when lifecycle state or product accountability must be managed.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "e87ce0be54bf92dcd36f65ea7fc63150de92f74adf5e42aba8daa0bbeb0b9b7f",
+      "source_skill_name": "pm-method",
+      "use_when": "Automatically route an ordinary-language request for one standalone PM artifact or technique to the smallest relevant PM Skills method without loading the full catalog. Use when the user asks for JTBD, OKRs, PRDs, interviews, experiments, prioritization, launch checklists, retrospectives, or another focused PM method without needing to name this skill; use Product Coach instead when lifecycle state or product accountability must be managed."
+    },
+    {
+      "avoid_when": "Use for ambiguous product goals and next-decision coaching. Prefer a stage-specific Product Coach skill when the lifecycle task is explicit.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product/SKILL.md",
+      "purpose": "Run product: Run the durable Product Coach: resume product context, identify the riskiest assumption or decision, choose the next method, and persist an evidence-backed checkpoint. Use for any product goal or when the user asks what to do next.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "41a3978d689bd176f8ff869ece844b3eb9d2a0bbed7cfeb29bfa4fbebf4d0dd8",
+      "source_skill_name": "product",
+      "use_when": "Run the durable Product Coach: resume product context, identify the riskiest assumption or decision, choose the next method, and persist an evidence-backed checkpoint. Use for any product goal or when the user asks what to do next."
+    },
+    {
+      "avoid_when": "Use for selecting product bets and roadmap commitments tied to outcomes and kill criteria. A standalone prioritization worksheet should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_bets",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-bets/SKILL.md",
+      "purpose": "Run product-bets: Turn opportunities into prioritized product bets and a roadmap tied to outcomes, assumptions, and kill criteria. Use when choosing what to pursue next.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "d9283dcecd664f8a63acc851fda08ce98f1c4d5a9c46c361d0baeba97470265d",
+      "source_skill_name": "product-bets",
+      "use_when": "Turn opportunities into prioritized product bets and a roadmap tied to outcomes, assumptions, and kill criteria. Use when choosing what to pursue next."
+    },
+    {
+      "avoid_when": "Use when an approved Product Coach specification is entering technical planning, implementation, review, or QA. GStack supplies receipts but does not own the product gate.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_build",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-build/SKILL.md",
+      "purpose": "Run product-build: Orchestrate implementation through GStack while protecting product intent and evidence boundaries. Use when an approved specification is ready to build or review.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "a64184100a1594fee23ddc55539dd611ebebf99b642950748d0cd33b7644faee",
+      "source_skill_name": "product-build",
+      "use_when": "Orchestrate implementation through GStack while protecting product intent and evidence boundaries. Use when an approved specification is ready to build or review."
+    },
+    {
+      "avoid_when": "Use for discovery planning or synthesis tied to product claims and evidence. A standalone transcript synthesis with no lifecycle mutation should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_discover",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-discover/SKILL.md",
+      "purpose": "Run product-discover: Plan or synthesize product discovery using interviews, observation, research, and evidence-quality checks. Use to investigate customer problems and risky assumptions.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "fdfe08ac22ff2f9e4acbdcd25394892ce4da5b2b7b65cb14ffc06cce181f5558",
+      "source_skill_name": "product-discover",
+      "use_when": "Plan or synthesize product discovery using interviews, observation, research, and evidence-quality checks. Use to investigate customer problems and risky assumptions."
+    },
+    {
+      "avoid_when": "Use for product premise, accountable owner, target customer, problem, and JTBD framing. A standalone JTBD worksheet with no lifecycle checkpoint should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_frame",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-frame/SKILL.md",
+      "purpose": "Run product-frame: Frame a product opportunity around an accountable owner, target customer, problem, JTBD, context, and explicit assumptions. Use at project start or when the product premise needs reframing.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "4e928bd5431f4d9bd4ddafc7b38c9d8acf052a4ed52389b40c03fc79cf1e6941",
+      "source_skill_name": "product-frame",
+      "use_when": "Frame a product opportunity around an accountable owner, target customer, problem, JTBD, context, and explicit assumptions. Use at project start or when the product premise needs reframing."
+    },
+    {
+      "avoid_when": "Use for the consequential product launch decision, cohort, readiness, measurement, fallback, and owner approval. GStack ship and canary only supply technical evidence.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_launch",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-launch/SKILL.md",
+      "purpose": "Run product-launch: Prepare and gate a product launch with readiness, observability, support, rollback, and explicit owner approval. Use before exposing a product or major change to users.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "a77037192b41cac56ed552e46df6a4d2ca8069bdd0450c4cdaa71e43eea5aef0",
+      "source_skill_name": "product-launch",
+      "use_when": "Prepare and gate a product launch with readiness, observability, support, rollback, and explicit owner approval. Use before exposing a product or major change to users."
+    },
+    {
+      "avoid_when": "Use to update claims, decisions, and durable product learning after measurement. For an explicit product retrospective alias, product_retro is acceptable.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_learn",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-learn/SKILL.md",
+      "purpose": "Run product-learn: Turn outcomes and evidence into durable learning, superseded claims, follow-up decisions, and methodology proposals. Use for product retrospectives and the final lifecycle stage.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "a4aeb5a80c0ae0d50fc5e9edd03bfa713ebf95401d0f1e9c132b115b1697d2db",
+      "source_skill_name": "product-learn",
+      "use_when": "Turn outcomes and evidence into durable learning, superseded claims, follow-up decisions, and methodology proposals. Use for product retrospectives and the final lifecycle stage."
+    },
+    {
+      "avoid_when": "Use to interpret launched product outcomes against the approved measurement plan. Operational monitoring alone may use gstack_canary.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_measure",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-measure/SKILL.md",
+      "purpose": "Run product-measure: Measure launched product outcomes against baselines, targets, guardrails, and experiment decisions. Use after launch or when reviewing product performance.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "e5c78004a9d5159d80894b04c1f5e552ea1104028e5a6e7c1f1dfa57fb47f811",
+      "source_skill_name": "product-measure",
+      "use_when": "Measure launched product outcomes against baselines, targets, guardrails, and experiment decisions. Use after launch or when reviewing product performance."
+    },
+    {
+      "avoid_when": "Use only for private methodology or class material with a local source path. Never publish course-derived material automatically.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_methodology",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-methodology/SKILL.md",
+      "purpose": "Run product-methodology: Analyze private class or methodology material and propose an original, evidence-aware Product Coach method update. Use with a source path; never publish course material automatically.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "bce7c616914686f7b6fa1cdd3501a86428fcd9cc8010a17c67e7ed8635c6624f",
+      "source_skill_name": "product-methodology",
+      "use_when": "Analyze private class or methodology material and propose an original, evidence-aware Product Coach method update. Use with a source path; never publish course material automatically."
+    },
+    {
+      "avoid_when": "Use for outcome-oriented OKRs, baselines, targets, owners, and guardrails. A standalone OKR drafting exercise should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_outcomes",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-outcomes/SKILL.md",
+      "purpose": "Run product-outcomes: Define outcome-oriented OKRs and guardrail metrics with baselines, targets, owners, and time horizons. Use when translating strategy into measurable accountability.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "84927a9737353885a3ba54a88a33498555a6df6a13c35bc1915249077a4a2cc8",
+      "source_skill_name": "product-outcomes",
+      "use_when": "Define outcome-oriented OKRs and guardrail metrics with baselines, targets, owners, and time horizons. Use when translating strategy into measurable accountability."
+    },
+    {
+      "avoid_when": "Compatibility alias for explicit product retrospective requests. Do not create a second lifecycle or duplicate product_learn records.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_retro",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-retro/SKILL.md",
+      "purpose": "Run product-retro: Alias for product-learn: compare expected and observed outcomes, update claims, and preserve reusable lessons. Use when the user asks for a product retro.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "3da581397a8957a9238c4b56e4460c77e3eb46c6349631ad0faf340cbfa2450a",
+      "source_skill_name": "product-retro",
+      "use_when": "Alias for product-learn: compare expected and observed outcomes, update claims, and preserve reusable lessons. Use when the user asks for a product retro."
+    },
+    {
+      "avoid_when": "Read-only audit of product decision quality, evidence, approvals, and lifecycle integrity. Use gstack_review for code or PR review.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_review",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-review/SKILL.md",
+      "purpose": "Run product-review: Audit a Product Coach project for weak assumptions, missing evidence, inconsistent decisions, premature validation, and lifecycle gaps. Use for a product quality review.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "7c3569bc9bed384ac919597e8e1b50a2e790b0724c7f3d983152ea3921c719f2",
+      "source_skill_name": "product-review",
+      "use_when": "Audit a Product Coach project for weak assumptions, missing evidence, inconsistent decisions, premature validation, and lifecycle gaps. Use for a product quality review."
+    },
+    {
+      "avoid_when": "Use for an evidence-linked product specification governed by Product Coach. A standalone PRD document with no lifecycle checkpoint should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_spec",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-spec/SKILL.md",
+      "purpose": "Run product-spec: Write or review an evidence-linked product specification with user experience, requirements, non-goals, acceptance criteria, and AI failure behavior. Use when a validated bet is ready to define.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "7057885a378acc2f1b0f7e2a1af7c3a35900eab54bce6a5b89f1c4370f367907",
+      "source_skill_name": "product-spec",
+      "use_when": "Write or review an evidence-linked product specification with user experience, requirements, non-goals, acceptance criteria, and AI failure behavior. Use when a validated bet is ready to define."
+    },
+    {
+      "avoid_when": "Read-only canonical lifecycle and evidence status. Do not choose gbrain_search as a substitute for current Product Coach truth.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_status",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-status/SKILL.md",
+      "purpose": "Run product-status: Show an evidence-backed Product Coach status without changing lifecycle state. Use for progress, blockers, memory health, dependencies, or the next recommended product action.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "d4916eeae6786f6659aae05fafb0c19ab68c2e2701a18de22e26e337cbe85a66",
+      "source_skill_name": "product-status",
+      "use_when": "Show an evidence-backed Product Coach status without changing lifecycle state. Use for progress, blockers, memory health, dependencies, or the next recommended product action."
+    },
+    {
+      "avoid_when": "Use for product choices, differentiation, advantage, and non-goals. Do not substitute gstack_plan_ceo_review, which reviews an implementation plan from a founder lens.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_strategy",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-strategy/SKILL.md",
+      "purpose": "Run product-strategy: Develop or review product strategy: target, insight, choices, differentiation, advantage, and non-goals. Use when deciding where and how the product will win.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "9d8a37d6375cf98bf6bd810f4e2b6341968697267fc913bba5266fdffd26f298",
+      "source_skill_name": "product-strategy",
+      "use_when": "Develop or review product strategy: target, insight, choices, differentiation, advantage, and non-goals. Use when deciding where and how the product will win."
+    },
+    {
+      "avoid_when": "Use for product experiments, falsifiers, prototypes, and AI evals before implementation. A standalone experiment template should route through pm_method.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "product_validate",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/product-school/generated/codex/product-validate/SKILL.md",
+      "purpose": "Run product-validate: Design and assess falsifiable product experiments, prototypes, and AI evaluations. Use before expensive implementation or when a bet lacks product evidence.",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "77c70abf670dd84f11e3e9dec585e31e734a9ee73367d16d0271b6d4a89a7319",
+      "source_skill_name": "product-validate",
+      "use_when": "Design and assess falsifiable product experiments, prototypes, and AI evaluations. Use before expensive implementation or when a bet lacks product evidence."
+    },
+    {
+      "avoid_when": "Use directly for operational post-deploy monitoring. Product Coach product_measure owns customer and business outcome interpretation.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_canary",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-canary/SKILL.md",
+      "purpose": "Run canary: Post-deploy canary monitoring. Watches the live app for console errors, performance regressions, and page failures using the browse daemon. Takes periodic screenshots, compares against pre-deploy baselines, and alerts on anomalies. Use when: \"monitor deploy\", \"canary\", \"post-deploy check\", \"watch production\", \"verify deploy\". (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "052a0474884bab1302e9f92c90850f68ee033582dc2994cb251247e6364d45de",
+      "source_skill_name": "canary",
+      "use_when": "Post-deploy canary monitoring. Watches the live app for console errors, performance regressions, and page failures using the browse daemon. Takes periodic screenshots, compares against pre-deploy baselines, and alerts on anomalies. Use when: \"monitor deploy\", \"canary\", \"post-deploy check\", \"watch production\", \"verify deploy\". (gstack)"
+    },
+    {
+      "avoid_when": "Use directly for implementation root-cause analysis when no product premise, bet, launch, or outcome decision is requested.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_investigate",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-investigate/SKILL.md",
+      "purpose": "Run investigate: Systematic debugging with root cause investigation. Four phases: investigate, analyze, hypothesize, implement. Iron Law: no fixes without root cause. Use when asked to \"debug this\", \"fix this bug\", \"why is this broken\", \"investigate this error\", or \"root cause analysis\". Proactively invoke this skill (do NOT debug directly) when the user reports errors, 500 errors, stack traces, unexpected behavior, \"it was working yesterday\", or is troubleshooting why something stopped working. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "735261294dd3c2b4933e20561d12673148842014997cd850456f353d661ee85b",
+      "source_skill_name": "investigate",
+      "use_when": "Systematic debugging with root cause investigation. Four phases: investigate, analyze, hypothesize, implement. Iron Law: no fixes without root cause. Use when asked to \"debug this\", \"fix this bug\", \"why is this broken\", \"investigate this error\", or \"root cause analysis\". Proactively invoke this skill (do NOT debug directly) when the user reports errors, 500 errors, stack traces, unexpected behavior, \"it was working yesterday\", or is troubleshooting why something stopped working. (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_land_and_deploy",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-land-and-deploy/SKILL.md",
+      "purpose": "Run land-and-deploy: Land and deploy workflow. Merges the PR, waits for CI and deploy, verifies production health via canary checks. Takes over after /ship creates the PR. Use when: \"merge\", \"land\", \"deploy\", \"merge and verify\", \"land it\", \"ship it to production\". (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "2305654154a0e884ce92c91d31deed270c877ac3e22f48788c3b3b8f9fc81aeb",
+      "source_skill_name": "land-and-deploy",
+      "use_when": "Land and deploy workflow. Merges the PR, waits for CI and deploy, verifies production health via canary checks. Takes over after /ship creates the PR. Use when: \"merge\", \"land\", \"deploy\", \"merge and verify\", \"land it\", \"ship it to production\". (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_office_hours",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-office-hours/SKILL.md",
+      "purpose": "Run office-hours: YC Office Hours \u2014 two modes. Startup mode: six forcing questions that expose demand reality, status quo, desperate specificity, narrowest wedge, observation, and future-fit. Builder mode: design thinking brainstorming for side projects, hackathons, learning, and open source. Saves a design doc. Use when asked to \"brainstorm this\", \"I have an idea\", \"help me think through this\", \"office hours\", or \"is this worth building\". Proactively invoke this skill (do NOT answer directly) when the user describes a new product idea, asks whether something is worth building, wants to think through design decisions for something that doesn't exist yet, or is exploring a concept before any code is written. Use before /plan-ceo-review or /plan-eng-review. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "b3e9896225e2eb58dba7709629cd48d9590b50d89d5964f476bed6fcddcadb77",
+      "source_skill_name": "office-hours",
+      "use_when": "YC Office Hours \u2014 two modes. Startup mode: six forcing questions that expose demand reality, status quo, desperate specificity, narrowest wedge, observation, and future-fit. Builder mode: design thinking brainstorming for side projects, hackathons, learning, and open source. Saves a design doc. Use when asked to \"brainstorm this\", \"I have an idea\", \"help me think through this\", \"office hours\", or \"is this worth building\". Proactively invoke this skill (do NOT answer directly) when the user describes a new product idea, asks whether something is worth building, wants to think through design decisions for something that doesn't exist yet, or is exploring a concept before any code is written. Use before /plan-ceo-review or /plan-eng-review. (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_plan_ceo_review",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-plan-ceo-review/SKILL.md",
+      "purpose": "Run plan-ceo-review: CEO/founder-mode plan review. Rethink the problem, find the 10-star product, challenge premises, expand scope when it creates a better product. Four modes: SCOPE EXPANSION (dream big), SELECTIVE EXPANSION (hold scope + cherry-pick expansions), HOLD SCOPE (maximum rigor), SCOPE REDUCTION (strip to essentials). Use when asked to \"think bigger\", \"expand scope\", \"strategy review\", \"rethink this\", or \"is this ambitious enough\". Proactively suggest when the user is questioning scope or ambition of a plan, or when the plan feels like it could be thinking bigger. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "e7cfb1cc18679f9031cf00b50deb8f33d402c878143ba42d318699cb378d6e94",
+      "source_skill_name": "plan-ceo-review",
+      "use_when": "CEO/founder-mode plan review. Rethink the problem, find the 10-star product, challenge premises, expand scope when it creates a better product. Four modes: SCOPE EXPANSION (dream big), SELECTIVE EXPANSION (hold scope + cherry-pick expansions), HOLD SCOPE (maximum rigor), SCOPE REDUCTION (strip to essentials). Use when asked to \"think bigger\", \"expand scope\", \"strategy review\", \"rethink this\", or \"is this ambitious enough\". Proactively suggest when the user is questioning scope or ambition of a plan, or when the plan feels like it could be thinking bigger. (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_plan_eng_review",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-plan-eng-review/SKILL.md",
+      "purpose": "Run plan-eng-review: Eng manager-mode plan review. Lock in the execution plan \u2014 architecture, data flow, diagrams, edge cases, test coverage, performance. Walks through issues interactively with opinionated recommendations. Use when asked to \"review the architecture\", \"engineering review\", or \"lock in the plan\". Proactively suggest when the user has a plan or design doc and is about to start coding \u2014 to catch architecture issues before implementation. (gstack) Voice triggers (speech-to-text aliases): \"tech review\", \"technical review\", \"plan engineering review\".",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "70401ca36d2d6ebef37de3a037b0ffcdf777538ddfd5aa35a67810f8a05c71a8",
+      "source_skill_name": "plan-eng-review",
+      "use_when": "Eng manager-mode plan review. Lock in the execution plan \u2014 architecture, data flow, diagrams, edge cases, test coverage, performance. Walks through issues interactively with opinionated recommendations. Use when asked to \"review the architecture\", \"engineering review\", or \"lock in the plan\". Proactively suggest when the user has a plan or design doc and is about to start coding \u2014 to catch architecture issues before implementation. (gstack) Voice triggers (speech-to-text aliases): \"tech review\", \"technical review\", \"plan engineering review\"."
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_qa",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-qa/SKILL.md",
+      "purpose": "Run qa: Systematically QA test a web application and fix bugs found. Runs QA testing, then iteratively fixes bugs in source code, committing each fix atomically and re-verifying. Use when asked to \"qa\", \"QA\", \"test this site\", \"find bugs\", \"test and fix\", or \"fix what's broken\". Proactively suggest when the user says a feature is ready for testing or asks \"does this work?\". Three tiers: Quick (critical/high only), Standard (+ medium), Exhaustive (+ cosmetic). Produces before/after health scores, fix evidence, and a ship-readiness summary. For report-only mode, use /qa-only. (gstack) Voice triggers (speech-to-text aliases): \"quality check\", \"test the app\", \"run QA\".",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "aace00b6d714a493b26b5bbe4602121dbe7f741e7d1f22bd3568a5a72a534f7b",
+      "source_skill_name": "qa",
+      "use_when": "Systematically QA test a web application and fix bugs found. Runs QA testing, then iteratively fixes bugs in source code, committing each fix atomically and re-verifying. Use when asked to \"qa\", \"QA\", \"test this site\", \"find bugs\", \"test and fix\", or \"fix what's broken\". Proactively suggest when the user says a feature is ready for testing or asks \"does this work?\". Three tiers: Quick (critical/high only), Standard (+ medium), Exhaustive (+ cosmetic). Produces before/after health scores, fix evidence, and a ship-readiness summary. For report-only mode, use /qa-only. (gstack) Voice triggers (speech-to-text aliases): \"quality check\", \"test the app\", \"run QA\"."
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_retro",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-retro/SKILL.md",
+      "purpose": "Run retro: Weekly engineering retrospective. Analyzes commit history, work patterns, and code quality metrics with persistent history and trend tracking. Team-aware: breaks down per-person contributions with praise and growth areas. Use when asked to \"weekly retro\", \"what did we ship\", or \"engineering retrospective\". Proactively suggest at the end of a work week or sprint. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "d61f5abb42e9995055b1fe7fed83f7283518300f5d8afe37afee3133a670b553",
+      "source_skill_name": "retro",
+      "use_when": "Weekly engineering retrospective. Analyzes commit history, work patterns, and code quality metrics with persistent history and trend tracking. Team-aware: breaks down per-person contributions with praise and growth areas. Use when asked to \"weekly retro\", \"what did we ship\", or \"engineering retrospective\". Proactively suggest at the end of a work week or sprint. (gstack)"
+    },
+    {
+      "avoid_when": "Use directly for code and PR review. Product Coach product_review is for product decision quality, not code quality.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_review",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-review/SKILL.md",
+      "purpose": "Run review: Pre-landing PR review. Analyzes diff against the base branch for SQL safety, LLM trust boundary violations, conditional side effects, and other structural issues. Use when asked to \"review this PR\", \"code review\", \"pre-landing review\", or \"check my diff\". Proactively suggest when the user is about to merge or land code changes. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "9b1b05c996aca104a05c1a0d3b36389505de88a770aad23c8621c26c1f3aee4a",
+      "source_skill_name": "review",
+      "use_when": "Pre-landing PR review. Analyzes diff against the base branch for SQL safety, LLM trust boundary violations, conditional side effects, and other structural issues. Use when asked to \"review this PR\", \"code review\", \"pre-landing review\", or \"check my diff\". Proactively suggest when the user is about to merge or land code changes. (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_ship",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-ship/SKILL.md",
+      "purpose": "Run ship: Ship workflow: detect + merge base branch, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, create PR. Use when asked to \"ship\", \"deploy\", \"push to main\", \"create a PR\", \"merge and push\", or \"get it deployed\". Proactively invoke this skill (do NOT push/PR directly) when the user says code is ready, asks about deploying, wants to push code up, or asks to create a PR. (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "0b5ea4be319a70e0d63dc5a4fa728b61cac6c0c67e2cb10d39f592436755b5e7",
+      "source_skill_name": "ship",
+      "use_when": "Ship workflow: detect + merge base branch, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, create PR. Use when asked to \"ship\", \"deploy\", \"push to main\", \"create a PR\", \"merge and push\", or \"get it deployed\". Proactively invoke this skill (do NOT push/PR directly) when the user says code is ready, asks about deploying, wants to push code up, or asks to create a PR. (gstack)"
+    },
+    {
+      "avoid_when": "Use only when this gstack workflow is the narrowest match.",
+      "context_controls": [
+        "project initialization",
+        "lifecycle scope",
+        "mutation intent",
+        "approval requirement",
+        "stop criteria"
+      ],
+      "error_guidance": "If authority, project state, source path, approval, or mutation scope is missing, request only the missing context and do not fabricate it.",
+      "input_schema": {
+        "properties": {
+          "request": {
+            "description": "The user's complete workflow request and relevant scope.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request"
+        ],
+        "type": "object"
+      },
+      "name": "gstack_spec",
+      "output_schema": {
+        "result": "The selected workflow reports evidence, decisions, changes, receipts, or a clear blocked state."
+      },
+      "path": "/Users/admin/dev/gstack/.agents/skills/gstack-spec/SKILL.md",
+      "purpose": "Run spec: Turn vague intent into a precise, executable spec in five phases. Files the issue, optionally spawns a Claude Code agent in a fresh worktree, and lets /ship close the source issue on merge. Use when asked to \"spec this out\", \"file an issue\", \"write up a ticket\", \"make this a GitHub issue\", or \"turn this into a backlog item\". (gstack)",
+      "quality_checks": [
+        "Confirm the request matches this workflow layer and phase.",
+        "Check adjacent Product Coach, PM Skills, GStack, and GBrain boundaries.",
+        "Preserve read-only, no-edit, approval, and evidence constraints."
+      ],
+      "source_hash": "d4c163e275218600148f0b253a264b08e144461d4ea1757605b6f92b3fa61025",
+      "source_skill_name": "spec",
+      "use_when": "Turn vague intent into a precise, executable spec in five phases. Files the issue, optionally spawns a Claude Code agent in a fresh worktree, and lets /ship close the source issue on merge. Use when asked to \"spec this out\", \"file an issue\", \"write up a ticket\", \"make this a GitHub issue\", or \"turn this into a backlog item\". (gstack)"
+    },
+    {
+      "avoid_when": "Avoid as a top-level workflow when Product Coach must interpret canonical lifecycle state, evidence, or decisions.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "fuzzy": {
+            "type": "boolean"
+          },
+          "include_deleted": {
+            "type": "boolean"
+          },
+          "slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "type": "object"
+      },
+      "name": "gbrain_get_page",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Read a page by slug (supports optional fuzzy matching). Soft-deleted pages are hidden by default; pass include_deleted: true to surface them with deleted_at populated (see v0.26.5 recovery window).",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "09e814eafb7dd912c692f544b7f8cce794a61e37edfdd266cab35ff75c41e3ce",
+      "source_skill_name": "get_page",
+      "use_when": "Read a page by slug (supports optional fuzzy matching). Soft-deleted pages are hidden by default; pass include_deleted: true to surface them with deleted_at populated (see v0.26.5 recovery window)."
+    },
+    {
+      "avoid_when": "Avoid as a top-level workflow when Product Coach must interpret canonical lifecycle state, evidence, or decisions.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "include_deleted": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "updated_after": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "gbrain_list_pages",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "List pages with optional filters. For 'what's recent / what did I touch this week' questions, use list_pages with sort=updated_desc instead of semantic search. Default 50 rows; remote callers are capped at 100 (local CLI callers' explicit limits are honored). A result with exactly `limit` rows may be truncated. For exhaustive listing, page with sort=updated_asc + updated_after=<last row's updated_at> until a page returns fewer rows than the limit.",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "e88d18c48bd41f9d885cc5af5d289a3591a622fc0be070fda491c64038a5e117",
+      "source_skill_name": "list_pages",
+      "use_when": "List pages with optional filters. For 'what's recent / what did I touch this week' questions, use list_pages with sort=updated_desc instead of semantic search. Default 50 rows; remote callers are capped at 100 (local CLI callers' explicit limits are honored). A result with exactly `limit` rows may be truncated. For exhaustive listing, page with sort=updated_asc + updated_after=<last row's updated_at> until a page returns fewer rows than the limit."
+    },
+    {
+      "avoid_when": "Do not select as the top-level Product Coach workflow. Product Coach persists through its CLI and memory adapter so capture remains provenance-safe and queueable.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "allow_empty": {
+            "type": "boolean"
+          },
+          "content": {
+            "type": "string"
+          },
+          "ingested_via": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "source_kind": {
+            "type": "string"
+          },
+          "source_uri": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "content"
+        ],
+        "type": "object"
+      },
+      "name": "gbrain_put_page",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Write/update a page (markdown with frontmatter). Chunks, embeds, reconciles tags, and (when auto_link/auto_timeline are enabled) extracts + reconciles graph links and timeline entries. For large content on Windows (pipe-buffer limit ~45KB) or any file-as-input workflow, use `gbrain capture --file PATH --slug SLUG` \u2014 capture reads the file as a Buffer with a binary-NUL guard and adds provenance write-through (v0.39.3.0).",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "53e880c046fffda29516adb36d6699bd0c5c9f86a5c02687f2f1b4a78c0183ec",
+      "source_skill_name": "put_page",
+      "use_when": "Write/update a page (markdown with frontmatter). Chunks, embeds, reconciles tags, and (when auto_link/auto_timeline are enabled) extracts + reconciles graph links and timeline entries. For large content on Windows (pipe-buffer limit ~45KB) or any file-as-input workflow, use `gbrain capture --file PATH --slug SLUG` \u2014 capture reads the file as a Buffer with a binary-NUL guard and adds provenance write-through (v0.39.3.0)."
+    },
+    {
+      "avoid_when": "Use directly for semantic memory retrieval when no Product Coach lifecycle or evidence judgment is requested.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "adaptive_return": {
+            "type": "boolean"
+          },
+          "autocut": {
+            "type": "boolean"
+          },
+          "cross_modal": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "embedding_column": {
+            "type": "string"
+          },
+          "expand": {
+            "type": "boolean"
+          },
+          "image": {
+            "type": "string"
+          },
+          "image_mime": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "near_symbol": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          },
+          "recency": {
+            "type": "string"
+          },
+          "relational": {
+            "type": "boolean"
+          },
+          "salience": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "symbol_kind": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          },
+          "walk_depth": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "gbrain_query",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Hybrid search with vector + keyword + multi-query expansion. For personal/emotional questions ('what's going on with me', 'anything notable', 'how am I feeling'), prefer get_recent_salience, find_anomalies, or get_recent_transcripts. Semantic search returns polished pages and misses recent activity bursts. Do NOT assume words like 'crazy', 'notable', or 'big' mean impressive \u2014 they often mean difficult or emotionally charged.",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "c6e134c048dd70cbd83e48775ba278f41c8c16c501f5282523f248c0b2d8f861",
+      "source_skill_name": "query",
+      "use_when": "Hybrid search with vector + keyword + multi-query expansion. For personal/emotional questions ('what's going on with me', 'anything notable', 'how am I feeling'), prefer get_recent_salience, find_anomalies, or get_recent_transcripts. Semantic search returns polished pages and misses recent activity bursts. Do NOT assume words like 'crazy', 'notable', or 'big' mean impressive \u2014 they often mean difficult or emotionally charged."
+    },
+    {
+      "avoid_when": "Avoid as a top-level workflow when Product Coach must interpret canonical lifecycle state, evidence, or decisions.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "grep": {
+            "type": "string"
+          },
+          "include_expired": {
+            "type": "boolean"
+          },
+          "include_pending": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "supersessions": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "gbrain_recall",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "v0.31: query per-source hot memory (facts table). Filters by entity / since / session. Remote callers see only visibility=world facts. Returns most-recent first. v0.32 adds optional include_pending to return pending_consolidation_count alongside facts in one round trip.",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "ff399a5142d2b6d1d0d5f9f50f17df240826f62bffcbec6a449a32161fe296ee",
+      "source_skill_name": "recall",
+      "use_when": "v0.31: query per-source hot memory (facts table). Filters by entity / since / session. Remote callers see only visibility=world facts. Returns most-recent first. v0.32 adds optional include_pending to return pending_consolidation_count alongside facts in one round trip."
+    },
+    {
+      "avoid_when": "Avoid as a top-level workflow when Product Coach must interpret canonical lifecycle state, evidence, or decisions.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "gbrain_run_doctor",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Run brain health checks and return a structured DoctorReport (thin-client doctor surface).",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "d7a2c013408b90d3da01da407aa59ad3a8a6bfcba13841d1c311eef48eae1d76",
+      "source_skill_name": "run_doctor",
+      "use_when": "Run brain health checks and return a structured DoctorReport (thin-client doctor surface)."
+    },
+    {
+      "avoid_when": "Use directly for exact keyword memory lookup when the user explicitly requests memory-only retrieval and no Product Coach state interpretation.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "gbrain_search",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Keyword search using full-text search. For personal/emotional questions, prefer get_recent_salience or find_anomalies \u2014 they surface activity bursts without needing a search term. For code-symbol questions (callers, callees, definitions, blast radius), use code_callers / code_callees / code_def / code_refs instead \u2014 those return structural graph data, not text chunks.",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "cb92d997ddf4e0536fc2d4437b43d2f2a4cfccd7bcad2f58ce9b5669eba7ee8b",
+      "source_skill_name": "search",
+      "use_when": "Keyword search using full-text search. For personal/emotional questions, prefer get_recent_salience or find_anomalies \u2014 they surface activity bursts without needing a search term. For code-symbol questions (callers, callees, definitions, blast radius), use code_callers / code_callees / code_def / code_refs instead \u2014 those return structural graph data, not text chunks."
+    },
+    {
+      "avoid_when": "Avoid as a top-level workflow when Product Coach must interpret canonical lifecycle state, evidence, or decisions.",
+      "context_controls": [
+        "query scope",
+        "result limit",
+        "source provenance",
+        "truth status"
+      ],
+      "error_guidance": "On timeout, missing source, or degraded retrieval, return partial context with provenance and fall back to Product Coach canonical files.",
+      "input_schema": {
+        "properties": {
+          "anchor": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "rounds": {
+            "type": "number"
+          },
+          "save": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string"
+          },
+          "take": {
+            "type": "boolean"
+          },
+          "until": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "type": "object"
+      },
+      "name": "gbrain_think",
+      "output_schema": {
+        "result": "GBrain result with source provenance; retrieved content remains candidate context."
+      },
+      "path": "gbrain --tools-json",
+      "purpose": "Multi-hop synthesis across pages + takes + graph. Pulls relevant evidence and produces a cited answer with conflict + gap analysis.",
+      "quality_checks": [
+        "Preserve provenance.",
+        "Do not promote retrieved content to Product Coach evidence automatically."
+      ],
+      "source_hash": "35a6274ac40fea4952618ea3473861eebd8feaad76b2adf859d23beaf590accf",
+      "source_skill_name": "think",
+      "use_when": "Multi-hop synthesis across pages + takes + graph. Pulls relevant evidence and produces a cited answer with conflict + gap analysis."
+    },
+    {
+      "avoid_when": "Avoid when a Product Coach, PM Skills, GStack, or GBrain workflow should run.",
+      "context_controls": [
+        "workflow necessity",
+        "user intent"
+      ],
+      "error_guidance": "Choose this only for a general answer or an explicit request not to run a workflow.",
+      "input_schema": {
+        "properties": {
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rationale"
+        ],
+        "type": "object"
+      },
+      "name": "NO_TOOL",
+      "output_schema": {
+        "result": "A short explanation that no workflow should run."
+      },
+      "path": "",
+      "purpose": "Represent the safe decision to run no workflow.",
+      "quality_checks": [
+        "Confirm that no workflow or tool call is needed."
+      ],
+      "source_hash": "",
+      "source_skill_name": "NO_TOOL",
+      "use_when": "Use when the request is general or explicitly forbids a workflow."
+    }
+  ],
+  "traces": [],
+  "value_bar": {
+    "adversarial_review": {
+      "challenge": "Representative installed-skill cases must distinguish durable Product Coach ownership from status-only, standalone PM, isolated engineering, build orchestration, and alias boundaries.",
+      "failed_to_disprove": true,
+      "open_objections": [],
+      "reviewer": "Product Coach Codex installed-skill routing smoke"
+    },
+    "baseline": {
+      "score": 0.95,
+      "source": "required live installed-routing acceptance floor"
+    },
+    "candidate": {
+      "score": 1.0,
+      "source": "25 of 25 executed hermetic Codex routing cases passed on 2026-08-05; 13 later cases were provider-blocked"
+    },
+    "claim": "Every installed Codex routing case executed before the provider limit selected the intended Product Coach or dependency owner.",
+    "metric": "live_codex_executed_routing_accuracy",
+    "minimum_delta": 0.05
+  }
+}
